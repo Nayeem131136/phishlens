@@ -1,0 +1,55 @@
+{
+ "rf": {
+  "accuracy": 0.9632,
+  "precision_phishing": 0.9914,
+  "recall_phishing": 0.922,
+  "f1_phishing": 0.9554,
+  "roc_auc": 0.9793
+ },
+ "xgb": {
+  "accuracy": 0.963,
+  "precision_phishing": 0.9907,
+  "recall_phishing": 0.9222,
+  "f1_phishing": 0.9552,
+  "roc_auc": 0.9795
+ },
+ "lgb": {
+  "accuracy": 0.9652,
+  "precision_phishing": 0.9897,
+  "recall_phishing": 0.9284,
+  "f1_phishing": 0.9581,
+  "roc_auc": 0.9807
+ },
+ "lr": {
+  "accuracy": 0.9447,
+  "precision_phishing": 0.967,
+  "recall_phishing": 0.9017,
+  "f1_phishing": 0.9332,
+  "roc_auc": 0.9711
+ },
+ "knn": {
+  "accuracy": 0.9568,
+  "precision_phishing": 0.984,
+  "recall_phishing": 0.914,
+  "f1_phishing": 0.9477,
+  "roc_auc": 0.9719
+ },
+ "mlp": {
+  "accuracy": 0.9591,
+  "precision_phishing": 0.9867,
+  "recall_phishing": 0.9168,
+  "f1_phishing": 0.9505,
+  "roc_auc": 0.9778
+ },
+ "ensemble": {
+  "accuracy": 0.9623,
+  "f1_phishing": 0.9544,
+  "recall_phishing": 0.9208,
+  "precision_phishing": 0.9905
+ },
+ "_meta": {
+  "train": 188636,
+  "test": 47159,
+  "features": 20
+ }
+}

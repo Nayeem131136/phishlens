@@ -1,0 +1,12 @@
+# Environments & IDE
+.venv/
+venv/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+# Large dataset (download separately - see README)
+PhiUSIIL_Phishing_URL_Dataset.csv
+*.csv

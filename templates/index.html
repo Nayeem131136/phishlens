@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishLens – See why a link is phishing</title>
+<meta name="description" content="Check a URL with six machine-learning models and see exactly why with SHAP explanations.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<header class="top"><div class="wrap bar">
+  <a class="brand" href="#top"><span class="mark">🛡️</span> Phish<b>Lens</b></a>
+  <nav><a href="#how">How it works</a><a href="#importance">What models learned</a>
+  <a href="https://github.com/Nayeem131136/phishlens" target="_blank" rel="noopener">GitHub</a></nav>
+</div></header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <p class="pill"><span class="dot"></span> 6 models vote · every verdict explained</p>
+    <h1>Is this link safe?<br>Get a verdict <em>and the reasons.</em></h1>
+    <p class="lead">Paste a URL. Five machine-learning models and a neural network analyse its domain, then SHAP shows which signals pushed the decision.</p>
+
+    <div class="scan beam" id="scan">
+      <label for="url" class="sr">URL to analyse</label>
+      <div class="row">
+        <input id="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/login" maxlength="2048">
+        <button id="go" class="shimmer" type="button"><span>Analyse URL</span></button>
+      </div>
+      <div class="samples"><span>Try an example:</span><div id="chips"></div></div>
+    </div>
+
+    <div class="marquee" aria-hidden="true"><div class="track">
+      <span>Random Forest</span><span>XGBoost</span><span>LightGBM</span><span>Logistic Regression</span><span>KNN</span><span>Neural Net</span>
+      <span>Random Forest</span><span>XGBoost</span><span>LightGBM</span><span>Logistic Regression</span><span>KNN</span><span>Neural Net</span>
+    </div></div>
+  </section>
+
+  <section id="result" class="result" hidden aria-live="polite">
+    <div id="loading" class="loading" hidden><div class="spinner"></div><p id="loadmsg">Resolving host…</p></div>
+    <div id="out" hidden>
+      <div class="verdict" id="verdict">
+        <div class="gauge"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="g-bg" cx="60" cy="60" r="52"/><circle id="arc" class="g-fg" cx="60" cy="60" r="52"/></svg>
+          <div class="g-num"><span id="risk">0</span><small>% risk</small></div></div>
+        <div class="v-text">
+          <p class="badge" id="vbadge"></p>
+          <h2 id="vtitle"></h2>
+          <p class="url" id="vurl"></p>
+          <p class="meta" id="vmeta"></p>
+        </div>
+      </div>
+      <ul id="notes" class="notes"></ul>
+      <div class="cols">
+        <article class="card"><h3>Model votes</h3><div id="models"></div></article>
+        <article class="card"><h3>Why? <small>SHAP · top signals</small></h3>
+          <p class="legend"><i class="r"></i>pushes toward phishing <i class="g"></i>pushes toward legitimate</p><div id="shap"></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How a verdict is made</h2>
+    <ol>
+      <li><b>Extract</b><span>20 signals from the domain name: length, digits, hyphens, TLD trust, scam keywords, brand look-alikes.</span></li>
+      <li><b>Predict</b><span>Six models each output a phishing probability. The mean sets the risk score; a known-sites list guards against false alarms.</span></li>
+      <li><b>Explain</b><span>SHAP attributes the XGBoost prediction to individual signals, live, for every URL.</span></li>
+    </ol>
+  </section>
+
+  <section id="importance" class="how">
+    <h2>What the models learned overall</h2>
+    <div class="cols"><article class="card"><h3>Global SHAP <small>mean impact</small></h3><div id="g-shap"></div></article>
+    <article class="card"><h3>Held-out accuracy</h3><table class="mt"><thead><tr><th>Model</th><th>Accuracy</th><th>F1 (phishing)</th></tr></thead><tbody id="g-metrics"></tbody></table>
+    <p class="fine" id="g-note"></p></article></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Research project · v{{ version }} · Trained on the PhiUSIIL dataset. Analyses the domain only; the page is never opened. Verdicts are probabilistic, so never rely on this tool alone for security decisions.</p>
+</footer>
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

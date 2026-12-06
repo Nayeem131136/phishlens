@@ -1,0 +1,26 @@
+[
+ {
+  "url": "https://att-103342.weeblysite.com/",
+  "kind": "phishing"
+ },
+ {
+  "url": "http://www.katesacker.club",
+  "kind": "phishing"
+ },
+ {
+  "url": "https://home.ciqicup.com/",
+  "kind": "phishing"
+ },
+ {
+  "url": "https://www.wikipedia.org",
+  "kind": "legit"
+ },
+ {
+  "url": "https://github.com",
+  "kind": "legit"
+ },
+ {
+  "url": "https://www.paypal.com",
+  "kind": "legit"
+ }
+]

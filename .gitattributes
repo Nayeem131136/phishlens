@@ -1,0 +1,2 @@
+# 63 MB KNN model exceeds GitHub's 50 MB recommendation -> Git LFS
+models/model_knn.pkl filter=lfs diff=lfs merge=lfs -text
